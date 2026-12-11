@@ -1,9 +1,11 @@
 # Contributing to HypoFuzz
 
-HypoFuzz aims to be a production-ready tool, but it's also a reasearch project
-spun out of my (Zac Hatfield-Dodds) PhD.  Contributions are welcome but likely to
-be challenging if you're not already familiar with [Hypothesis](https://github.com/HypothesisWorks/hypothesis).
-If you're looking to get started in the ecosystem, I recommend starting there.
+HypoFuzz is now part of [Hypothesis](https://github.com/HypothesisWorks/hypothesis),
+and is developed there.  Please open issues and pull requests in that repository,
+following [its contributing guide](https://github.com/HypothesisWorks/hypothesis/blob/master/CONTRIBUTING.rst).
+
+This repository only holds the final release of the `hypofuzz` package, which
+depends on `hypothesis[fuzz]`, and the redirects for hypofuzz.com.
 
 
 ## Copyright and Licensing

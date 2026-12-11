@@ -1,34 +1,32 @@
-# [HypoFuzz](https://hypofuzz.com/)
+# HypoFuzz is now part of Hypothesis
 
-*Adaptive fuzzing of [Hypothesis](https://hypothesis.readthedocs.io) tests.*
+HypoFuzz, the adaptive fuzzer and dashboard for [Hypothesis](https://hypothesis.readthedocs.io)
+tests, was merged into Hypothesis itself in version 6.171.0.  It is developed in
+the [Hypothesis repository](https://github.com/HypothesisWorks/hypothesis), and
+released under the same MPL-2.0 license.
 
+```shell
+pip install "hypothesis[fuzz]"
+hypothesis fuzz
+```
 
-Property-based approaches help you to write better tests which find more bugs,
-but don't have great ways to exchange much more CPU time for more bugs.
-The goal of this project is to bring togther the best parts of fuzzing and PBT.
-
-
-## Motivation
-
-You can [run a traditional fuzzer](https://hypothesis.readthedocs.io/en/latest/details.html#use-with-external-fuzzers)
-like AFL on Hypothesis tests to get basic coverage guidance.  This works OK, but there's
-a lot of performance overhead.  Installing, configuring, and connecting all the parts is
-a pain, and because it assumes one fuzz target per core you probably can't scale up far
-enough to fuzz your whole test suite.
-
-Alternatively, you can just run Hypothesis with a large `max_examples` setting.
-This also works pretty well, but doesn't get the benefits of coverage guidance and
-you have to guess how long it'll take to run the tests - each gets the same budget.
-
-HypoFuzz solves all of these problems, and more!
+Read more in [the HypoFuzz section of the Hypothesis docs](https://hypothesis.readthedocs.io/en/latest/hypofuzz/index.html).
 
 
-## Features
+## Migrating from the `hypofuzz` package
 
-- Interleave execution of many test functions
-- Prioritise functions where we expect to make progress
-- Coverage-guided exploration of your system-under-test
-- Seamless python-native and CLI integrations (replaces the `pytest` command)
+1. Install `hypothesis[fuzz]` (version 6.171.0 or later).
+2. If you import `in_hypofuzz_run`, import it from `hypothesis.extra.hypofuzz`.
+3. Uninstall `hypofuzz`.
 
-Read more about HypoFuzz at https://hypofuzz.com/docs/, including
-[the changelog](https://hypofuzz.com/docs/changelog.html).
+The `hypothesis fuzz` command, the `"hypofuzz"` backend, and your existing
+database of saved inputs keep working unchanged.
+
+The final release of the `hypofuzz` package, from this repository, contains no
+code of its own.  It depends on `hypothesis[fuzz]` and re-exports
+`in_hypofuzz_run`, so that existing installations keep working while you migrate.
+Earlier releases are ignored by current versions of Hypothesis if they are still
+installed.
+
+Please report bugs and request features on
+[the Hypothesis issue tracker](https://github.com/HypothesisWorks/hypothesis/issues).
