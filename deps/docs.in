@@ -1,5 +1,0 @@
-# Top-level dependencies for `tox -e docs`
-sphinx
-furo
-myst-parser
-sphinxcontrib-bibtex

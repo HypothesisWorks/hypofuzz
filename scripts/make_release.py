@@ -13,9 +13,7 @@ token = os.environ["HYPOFUZZ_GITHUB_TOKEN"]
 
 def latest_changelog() -> str:
     pattern = re.compile(r"^## (\d\d\.\d\d\.\d+)$")
-    with open(
-        Path(__file__).parent.parent / "src" / "hypofuzz" / "docs" / "changelog.md"
-    ) as f:
+    with open(Path(__file__).parent.parent / "CHANGELOG.md") as f:
         lines = f.readlines()
 
     start_idx = None
@@ -33,7 +31,7 @@ def latest_changelog() -> str:
     # enough space for a changelog to actually be present
     assert end_idx - start_idx > 3
 
-    lines = lines[start_idx + 1 : end_idx - 1]
+    lines = lines[start_idx + 1 : end_idx]
     changelog = "".join(lines).strip()
     assert changelog != ""
     return changelog
